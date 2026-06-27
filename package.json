@@ -1,14 +1,28 @@
 {
-  "name": "ntrep",
-  "version": "0.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "Hyper-Z11",
-  "license": "MIT",
-  "packageManager": "pnpm@10.15.0",
-  "type": "module"
+	"name": "ntrep",
+	"version": "0.0.0",
+	"description": "",
+	"keywords": [],
+	"license": "MIT",
+	"author": "Hyper-Z11",
+	"type": "module",
+	"main": "index.js",
+	"scripts": {
+		"format": "prettier -w .",
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
+	"dependencies": {
+		"istanbul-lib-coverage": "^3.2.2",
+		"istanbul-lib-report": "^3.0.1",
+		"istanbul-reports": "^3.2.0"
+	},
+	"devDependencies": {
+		"@hyperz111/prettier-config": "^1.1.0",
+		"@types/istanbul-lib-coverage": "^2.0.6",
+		"@types/istanbul-lib-report": "^3.0.3",
+		"@types/istanbul-reports": "^3.0.4",
+		"@types/node": "^25.9.3",
+		"prettier": "^3.8.3"
+	},
+	"packageManager": "pnpm@10.15.0"
 }
