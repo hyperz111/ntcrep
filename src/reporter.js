@@ -13,14 +13,25 @@ import { convertToIstanbul } from "./to-istanbul.js";
  * @param {Options} options
  * @return {Transform}
  */
-const createReporter = (options = {}) => {
+export const createReporter = (options = {}) => {
+	const {
+		clean = true,
+		outputDirectory = ".coverage",
+		reporter = "text",
+		reporterOptions = {
+			skipEmpty: false,
+			skipFull: false,
+			maxCols: process.stdout.columns || 100,
+		},
+	} = options;
+
 	return new Transform({
 		writableObjectMode: true,
 		transform: (event, _encoding, callback) => {
 			const { type, data } = event;
 			if (type === "test:coverage") {
-				const outputPath = path.resolve(data.workingDirectory, options.outputDirectory ?? ".coverage");
-				if (options.clean && fs.existsSync(outputPath)) {
+				const outputPath = path.resolve(data.workingDirectory, outputDirectory);
+				if (clean && fs.existsSync(outputPath)) {
 					fs.rmSync(outputPath, { force: true, recursive: true });
 				}
 
@@ -31,7 +42,7 @@ const createReporter = (options = {}) => {
 					coverageMap,
 				});
 
-				const report = reports.create(options.reporter, options.reporterOptions);
+				const report = reports.create(reporter, reporterOptions);
 				report.execute(context);
 			}
 
@@ -39,5 +50,3 @@ const createReporter = (options = {}) => {
 		},
 	});
 };
-
-export { createReporter };
