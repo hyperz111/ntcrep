@@ -1,3 +1,4 @@
+import * as fs from "node:fs";
 import * as path from "node:path";
 import { Transform } from "node:stream";
 
@@ -18,11 +19,18 @@ const createReporter = (options = {}) => {
 		transform: (event, _encoding, callback) => {
 			const { type, data } = event;
 			if (type === "test:coverage") {
+				const outputPath = path.resolve(data.workingDirectory, options.outputDirectory ?? ".coverage");
+				if (fs.existsSync(outputPath)) {
+					fs.rmSync(outputPath, { force: true, recursive: true });
+				}
+
 				const coverageMap = libCoverage.createCoverageMap(convertToIstanbul(data));
 				const context = libReport.createContext({
-					dir: path.resolve(data.workingDirectory, options.outputDirectory ?? ".coverage"),
+					dir: outputPath,
 					watermarks: libReport.getDefaultWatermarks(),
+					coverageMap,
 				});
+
 				const report = reports.create(options.reporter, options.reporterOptions);
 				report.execute(context);
 			}
