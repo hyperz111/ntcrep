@@ -20,7 +20,7 @@ const createReporter = (options = {}) => {
 			const { type, data } = event;
 			if (type === "test:coverage") {
 				const outputPath = path.resolve(data.workingDirectory, options.outputDirectory ?? ".coverage");
-				if (fs.existsSync(outputPath)) {
+				if (options.clean && fs.existsSync(outputPath)) {
 					fs.rmSync(outputPath, { force: true, recursive: true });
 				}
 
