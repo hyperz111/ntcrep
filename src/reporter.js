@@ -16,7 +16,7 @@ import { convertToIstanbul } from "./to-istanbul.js";
 export const createReporter = (options = {}) => {
 	const {
 		clean = true,
-		outputDirectory = ".coverage",
+		outputDirectory = "coverage",
 		reporter = "text",
 		reporterOptions = {
 			skipEmpty: false,
@@ -30,7 +30,7 @@ export const createReporter = (options = {}) => {
 		transform: (event, _encoding, callback) => {
 			const { type, data } = event;
 			if (type === "test:coverage") {
-				const outputPath = path.resolve(data.workingDirectory, outputDirectory);
+				const outputPath = path.resolve(data.summary.workingDirectory, outputDirectory);
 				if (clean && fs.existsSync(outputPath)) {
 					fs.rmSync(outputPath, { force: true, recursive: true });
 				}

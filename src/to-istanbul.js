@@ -3,7 +3,7 @@
 /** @import { CoverageMapData } from "istanbul-lib-coverage"; */
 
 /**
- * Convert node test coverage to istanbul format.
+ * Convert node test coverage result to istanbul format.
  * @param {EventData["TestCoverage"]} data
  * @return {CoverageMapData}
  */
@@ -22,79 +22,65 @@ export const convertToIstanbul = (data) => {
 			b: {},
 		});
 
-		for (let i = 0; i < file.lines.length; i++) {
-			const { line, count } = file.lines[i];
-			property.statementMap[i] = {
-				start: {
-					line,
-					column: Infinity,
-				},
-				end: {
-					line: line + count,
-					column: Infinity,
-				},
-			};
-			property.s[i] = 1;
+		let previousLine = 0;
+		for (const { line, count } of file.lines) {
+			for (let j = 0; j < line - previousLine; j++) {
+				const location = {
+					start: {
+						line: line - j,
+						column: 0,
+					},
+					end: {
+						line: line - j,
+						column: Infinity,
+					},
+				};
+				property.statementMap[previousLine + j] = location;
+				property.s[previousLine + j] = j === 0 ? count : 1;
+			}
+			previousLine = line;
 		}
 
 		for (let i = 0; i < file.functions.length; i++) {
 			const { name, line, count } = file.functions[i];
+			const location = {
+				start: {
+					line,
+					column: 0,
+				},
+				end: {
+					line,
+					column: Infinity,
+				},
+			};
 			property.fnMap[i] = {
 				name,
 				line,
-				decl: {
-					start: {
-						line,
-						column: 0,
-					},
-					end: {
-						line,
-						column: Infinity,
-					},
-				},
-				loc: {
-					start: {
-						line,
-						column: 0,
-					},
-					end: {
-						line,
-						column: Infinity,
-					},
-				},
+				decl: location,
+				loc: location,
 			};
 			property.f[i] = count;
 		}
 
 		for (let i = 0; i < file.branches.length; i++) {
 			const { line, count } = file.branches[i];
+			const location = {
+				start: {
+					line,
+					column: 0,
+				},
+				end: {
+					line,
+					column: Infinity,
+				},
+			};
 			property.branchMap[i] = {
 				line,
 				type: "branch",
-				locations: [
-					{
-						start: {
-							line,
-							column: 0,
-						},
-						end: {
-							line,
-							column: Infinity,
-						},
-					},
-				],
-				loc: {
-					start: {
-						line,
-						column: 0,
-					},
-					end: {
-						line,
-						column: Infinity,
-					},
-				},
+				locations: [location],
+				loc: location,
 			};
-			property.b[i] = [1];
+			property.b[i] = [count];
 		}
 	}
 
