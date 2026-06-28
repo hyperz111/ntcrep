@@ -1,0 +1,9 @@
+{
+	"extends": "@hyperz111/tsconfig",
+	"compilerOptions": {
+		"allowJs": true,
+		"checkJs": true,
+		"types": ["node"]
+	},
+	"include": ["src", "test"]
+}
