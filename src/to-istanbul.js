@@ -26,25 +26,25 @@ export const convertToIstanbul = (data) => {
 
 		let previousLine = 0;
 		for (const { line, count } of file.lines) {
-			for (let j = 0; j < line - previousLine; j++) {
+			for (let i = 0; i < line - previousLine; i++) {
 				const location = {
 					start: {
-						line: line - j,
+						line: line - i,
 						column: 0,
 					},
 					end: {
-						line: line - j,
+						line: line - i,
 						column: Infinity,
 					},
 				};
-				property.statementMap[previousLine + j] = location;
-				property.s[previousLine + j] = j === 0 ? count : 1;
+				property.statementMap[String(previousLine + i)] = location;
+				property.s[String(previousLine + i)] = i === 0 ? count : 1;
 			}
 			previousLine = line;
 		}
 
-		for (let i = 0; i < file.functions.length; i++) {
-			const { name, line, count } = file.functions[i];
+		for (let index = 0; index < file.functions.length; index++) {
+			const { name, line, count } = file.functions[index];
 			const location = {
 				start: {
 					line,
@@ -55,17 +55,17 @@ export const convertToIstanbul = (data) => {
 					column: Infinity,
 				},
 			};
-			property.fnMap[i] = {
+			property.fnMap[String(index)] = {
 				name,
 				line,
 				decl: location,
 				loc: location,
 			};
-			property.f[i] = count;
+			property.f[String(index)] = count;
 		}
 
-		for (let i = 0; i < file.branches.length; i++) {
-			const { line, count } = file.branches[i];
+		for (let index = 0; index < file.branches.length; index++) {
+			const { line, count } = file.branches[index];
 			const location = {
 				start: {
 					line,
@@ -76,13 +76,13 @@ export const convertToIstanbul = (data) => {
 					column: Infinity,
 				},
 			};
-			property.branchMap[i] = {
+			property.branchMap[String(index)] = {
 				line,
 				type: "branch",
 				locations: [location],
 				loc: location,
 			};
-			property.b[i] = [count];
+			property.b[String(index)] = [count];
 		}
 	}
 
