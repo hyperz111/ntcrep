@@ -37,8 +37,9 @@ export const convertToIstanbul = (data) => {
 						column: Infinity,
 					},
 				};
-				property.statementMap[String(previousLine + i)] = location;
-				property.s[String(previousLine + i)] = i === 0 ? count : 1;
+				const key = String(previousLine + i);
+				property.statementMap[key] = location;
+				property.s[key] = i === 0 ? count : 1;
 			}
 			previousLine = line;
 		}
@@ -55,13 +56,14 @@ export const convertToIstanbul = (data) => {
 					column: Infinity,
 				},
 			};
-			property.fnMap[String(index)] = {
+			const key = String(index);
+			property.fnMap[key] = {
 				name,
 				line,
 				decl: location,
 				loc: location,
 			};
-			property.f[String(index)] = count;
+			property.f[key] = count;
 		}
 
 		for (let index = 0; index < file.branches.length; index++) {
@@ -76,13 +78,14 @@ export const convertToIstanbul = (data) => {
 					column: Infinity,
 				},
 			};
-			property.branchMap[String(index)] = {
+			const key = String(index);
+			property.branchMap[key] = {
 				line,
 				type: "branch",
 				locations: [location],
 				loc: location,
 			};
-			property.b[String(index)] = [count];
+			property.b[key] = [count];
 		}
 	}
 
