@@ -3,7 +3,9 @@
 /** @import { CoverageMapData } from "istanbul-lib-coverage"; */
 
 /**
- * Convert node test coverage result to istanbul format.
+ * Convert coverage data to istanbul format (some logics is from v8-to-istanbul).
+ * Please note, this conversion isn't 100% compatible with istanbul format.
+ * Because the coverage data is line-based.
  * @param {EventData["TestCoverage"]} data
  * @return {CoverageMapData}
  */
