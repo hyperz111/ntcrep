@@ -4,5 +4,4 @@ export interface Options<T extends ReportType = "text"> {
 	reporter?: T;
 	reporterOptions?: ReportOptions<T>;
 	outputDirectory?: string;
-	clean?: boolean;
 }

@@ -1,5 +1,5 @@
-import * as fs from "node:fs";
-import * as path from "node:path";
+import { rmSync } from "node:fs";
+import { resolve } from "node:path";
 import { Transform } from "node:stream";
 
 import libCoverage from "istanbul-lib-coverage";
@@ -15,7 +15,6 @@ import { convertToIstanbul } from "./to-istanbul.js";
  */
 export const createReporter = (options = {}) => {
 	const {
-		clean = true,
 		outputDirectory = "coverage",
 		reporter = "text",
 		reporterOptions = {
@@ -30,10 +29,8 @@ export const createReporter = (options = {}) => {
 		transform: (event, _encoding, callback) => {
 			const { type, data } = event;
 			if (type === "test:coverage") {
-				const outputPath = path.resolve(data.summary.workingDirectory, outputDirectory);
-				if (clean && fs.existsSync(outputPath)) {
-					fs.rmSync(outputPath, { force: true, recursive: true });
-				}
+				const outputPath = resolve(data.summary.workingDirectory, outputDirectory);
+				rmSync(outputPath, { force: true, recursive: true });
 
 				const coverageMap = libCoverage.createCoverageMap(convertToIstanbul(data));
 				const context = libReport.createContext({
