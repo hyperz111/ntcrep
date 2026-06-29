@@ -35,6 +35,9 @@ importers:
       "@types/node":
         specifier: ^25.9.3
         version: 25.9.3
+      kagitin:
+        specifier: ^0.2.3
+        version: 0.2.3
       prettier:
         specifier: ^3.8.3
         version: 3.8.3
@@ -198,6 +201,11 @@ packages:
     resolution:
       { integrity: sha512-HGYWWS/ehqTV3xN10i23tkPkpH46MLCIMFNCaaKNavAXTF1RkqxawEPtnjnGZ6XKSInBKkiOA5BKS+aZiY3AvA== }
     engines: { node: ">=8" }
+
+  kagitin@0.2.3:
+    resolution:
+      { integrity: sha512-nqN0u5rcfHi9P/1M3611rP1t0cE3byq3VbxzoUTysVbnQOKNr2WuBPsTwQVuQ5MR9zPFmLC5vbd+bJCF2E8uoQ== }
+    hasBin: true
 
   locate-character@3.0.0:
     resolution:
@@ -384,6 +392,8 @@ snapshots:
     dependencies:
       html-escaper: 2.0.2
       istanbul-lib-report: 3.0.1
+
+  kagitin@0.2.3: {}
 
   locate-character@3.0.0: {}
 

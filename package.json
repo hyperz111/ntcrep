@@ -10,6 +10,7 @@
 	"scripts": {
 		"check": "prettier --check .",
 		"format": "prettier --write .",
+		"prepare": "kagitin",
 		"test": "echo \"Error: no test specified\" && exit 1",
 		"typecheck": "tsc --noEmit"
 	},
@@ -28,5 +29,8 @@
 		"prettier": "^3.8.3",
 		"typescript": "^6.0.3"
 	},
-	"packageManager": "pnpm@10.15.0"
+	"packageManager": "pnpm@10.15.0",
+	"kagitin": {
+		"pre-commit": "pnpm run check"
+	}
 }
