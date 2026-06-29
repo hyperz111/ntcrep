@@ -43,7 +43,7 @@ export const createReporter = (options = {}) => {
 				report.execute(context);
 			}
 
-			callback(null, "");
+			callback(null);
 		},
 	});
 };
