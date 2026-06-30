@@ -1,7 +1,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { run } from "node:test";
-import { Transform } from "node:stream";
+/** @import { TestEvent } from "node:test/reporters"; */
 
 import { format } from "prettier";
 
@@ -10,6 +10,10 @@ import prettierConfig from "../../prettier.config.js";
 const fixturesDirectory = path.resolve(import.meta.dirname, "..", "fixtures");
 const fixtures = fs.readdirSync(fixturesDirectory);
 
+/**
+ * @param {AsyncIterable<TestEvent>} source
+ * @return {AsyncGenerator<string>}
+ */
 async function* collectCoverage(source) {
 	for await (const event of source) {
 		if (event.type === "test:coverage") {

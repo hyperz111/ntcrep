@@ -1,7 +1,6 @@
 import { describe, it } from "node:test";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
-/** @import { EventData } from "node:test"; */
 
 import { convertToIstanbul } from "../src/to-istanbul.js";
 
