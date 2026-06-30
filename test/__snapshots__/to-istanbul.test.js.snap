@@ -1007,41 +1007,41 @@ exports[`convertToIstanbul > handle ignored lines 1`] = `
         },
         '6': {
           start: {
-            line: 10,
+            line: 7,
             column: 0
           },
           end: {
-            line: 10,
+            line: 7,
             column: Infinity
           }
         },
         '7': {
           start: {
-            line: 9,
+            line: 8,
             column: 0
           },
           end: {
-            line: 9,
+            line: 8,
             column: Infinity
           }
         },
         '8': {
           start: {
-            line: 8,
+            line: 9,
             column: 0
           },
           end: {
-            line: 8,
+            line: 9,
             column: Infinity
           }
         },
         '9': {
           start: {
-            line: 7,
+            line: 10,
             column: 0
           },
           end: {
-            line: 7,
+            line: 10,
             column: Infinity
           }
         },

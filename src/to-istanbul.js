@@ -28,17 +28,18 @@ export const convertToIstanbul = (data) => {
 		let previousLine = 0;
 		for (const { line, count } of file.lines) {
 			for (let i = 0; i < line - previousLine; i++) {
+				const actualLine = previousLine + i + 1;
 				const location = {
 					start: {
-						line: line - i,
+						line: actualLine,
 						column: 0,
 					},
 					end: {
-						line: line - i,
+						line: actualLine,
 						column: Infinity,
 					},
 				};
-				const key = String(previousLine + i);
+				const key = String(actualLine - 1);
 				property.statementMap[key] = location;
 				property.s[key] = i === 0 ? count : 1;
 			}
