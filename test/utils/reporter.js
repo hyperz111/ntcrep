@@ -1,7 +1,7 @@
 import { spec } from "node:test/reporters";
 import { Transform } from "node:stream";
 
-import { createReporter } from "../src/index.js";
+import { createReporter } from "../../src/index.js";
 
 const main = spec();
 const coverage = createReporter({ reporter: "lcov" });

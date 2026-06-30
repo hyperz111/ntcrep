@@ -3,7 +3,7 @@ import { snapshot } from "node:test";
 import { formatWithOptions } from "node:util";
 
 snapshot.setResolveSnapshotPath((filepath) =>
-	path.resolve(import.meta.dirname, "__snapshots__", `${path.basename(/** @type {string} */ (filepath))}.snap`),
+	path.resolve(import.meta.dirname, "..", "__snapshots__", `${path.basename(/** @type {string} */ (filepath))}.snap`),
 );
 snapshot.setDefaultSnapshotSerializers([
 	(value) =>
