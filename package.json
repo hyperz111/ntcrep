@@ -11,7 +11,10 @@
 		"check": "prettier --check .",
 		"format": "prettier --write .",
 		"prepare": "kagitin",
-		"test": "echo \"Error: no test specified\" && exit 1",
+		"pretest": "node ./test/utils/generate-fixtures-coverage.js",
+		"test": "pnpm run test:base ./test/*.js",
+		"test:base": "node --test --import=./test/setup.js",
+		"test:update-snapshots": "pnpm run test:base --test-update-snapshots ./test/*.js",
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
