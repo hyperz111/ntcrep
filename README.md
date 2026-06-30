@@ -1,5 +1,7 @@
 # ntcrep
 
+> _**N**ode **T**est **C**overage **Rep**orter_
+
 `node:test` reporter for generate coverage reports.
 
 Using [code coverage feature](https://nodejs.org/docs/latest/api/test.html#collecting-code-coverage) on `node:test`.
