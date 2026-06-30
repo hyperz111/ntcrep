@@ -8,6 +8,6 @@ export interface Options<T extends ReportType = "text"> {
 }
 
 /**
- * Create `node:test` reporter to generate coverage report.
+ * Create `node:test` reporter to generate coverage reports.
  */
 export declare const createReporter: <T>(options?: Options<T>) => Transform;
