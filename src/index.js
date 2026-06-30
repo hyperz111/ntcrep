@@ -7,10 +7,11 @@ import libReport from "istanbul-lib-report";
 import reports from "istanbul-reports";
 
 import { convertToIstanbul } from "./to-istanbul.js";
-/** @import { Options } from "./types.js"; */
+/** @import { Options } from "./index.js"; */
 
 /**
- * @param {Options} options
+ * Create `node:test` reporter to generate istanbul coverage report.
+ * @param {Options} [options]
  * @return {Transform}
  */
 export const createReporter = (options = {}) => {
