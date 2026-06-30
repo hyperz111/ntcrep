@@ -8,7 +8,7 @@ export interface Options<T extends ReportType = "text"> {
 }
 
 /**
- * Create `node:test` reporter to generate istanbul coverage report.
+ * Create `node:test` reporter to generate coverage report.
  * @param {Options} [options]
  * @return {Transform}
  */

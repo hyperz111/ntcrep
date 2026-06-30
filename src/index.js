@@ -10,7 +10,7 @@ import { convertToIstanbul } from "./to-istanbul.js";
 /** @import { Options } from "./index.js"; */
 
 /**
- * Create `node:test` reporter to generate istanbul coverage report.
+ * Create `node:test` reporter to generate coverage report.
  * @param {Options} [options]
  * @return {Transform}
  */

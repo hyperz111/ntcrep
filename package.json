@@ -1,12 +1,27 @@
 {
 	"name": "ntcrep",
 	"version": "0.0.0",
-	"description": "",
-	"keywords": [],
+	"description": "node:test reporter for generate coverage report",
+	"keywords": [
+		"node-test",
+		"test",
+		"coverage",
+		"reporter",
+		"istanbul"
+	],
+	"repository": "hyperz111/ntcrep",
 	"license": "MIT",
 	"author": "Hyper-Z11",
 	"type": "module",
-	"main": "index.js",
+	"exports": {
+		".": {
+			"types": "./src/index.d.ts",
+			"default": "./src/index.js"
+		}
+	},
+	"files": [
+		"src"
+	],
 	"scripts": {
 		"check": "prettier --check .",
 		"format": "prettier --write .",
