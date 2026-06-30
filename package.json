@@ -27,9 +27,10 @@
 		"format": "prettier --write .",
 		"prepare": "kagitin",
 		"pretest": "node ./test/utils/generate-fixtures-coverage.js",
-		"test": "pnpm run test:base ./test/*.js",
+		"test": "pnpm run test:base ./test/*.test.js",
 		"test:base": "node --test --import=./test/setup.js",
-		"test:update-snapshots": "pnpm run test:base --test-update-snapshots ./test/*.js",
+		"test:coverage": "pnpm run test:base --experimental-test-coverage --test-reporter=./test/reporter.js --test-reporter-destination=stdout --test-reporter=spec --test-reporter-destination=stdout ./test/*.test.js",
+		"test:update-snapshots": "pnpm run test:base --test-update-snapshots ./test/*.test.js",
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
