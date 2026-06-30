@@ -10,6 +10,7 @@ export default new Transform({
 	writableObjectMode: true,
 	transform: (event, encoding, callback) => {
 		if (event.type === "test:coverage") {
+			// @ts-expect-error
 			coverage._transform(event, encoding, Function());
 		}
 

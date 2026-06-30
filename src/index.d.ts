@@ -9,7 +9,5 @@ export interface Options<T extends ReportType = "text"> {
 
 /**
  * Create `node:test` reporter to generate coverage report.
- * @param {Options} [options]
- * @return {Transform}
  */
-export declare const createReporter: (options?: Options) => Transform;
+export declare const createReporter: <T>(options?: Options<T>) => Transform;
