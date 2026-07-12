@@ -1,6 +1,6 @@
 {
 	"name": "ntcrep",
-	"version": "0.0.0",
+	"version": "0.1.0",
 	"description": "node:test reporter for generate coverage report",
 	"keywords": [
 		"node-test",
