@@ -45,6 +45,7 @@
 		"@types/istanbul-lib-report": "^3.0.3",
 		"@types/istanbul-reports": "^3.0.4",
 		"@types/node": "^25.9.3",
+		"kagitin": "^0.2.3",
 		"prettier": "^3.8.3",
 		"typescript": "^6.0.3"
 	},
